@@ -324,7 +324,7 @@ jobs:
           to: ${{ secrets.NOTIFY_EMAIL }}
 
       - name: Create GitHub Issue (report)
-        if: steps.check.outputs.has_report == 'true' && (env.NOTIFICATION_CHANNEL == 'issue' || env.NOTIFICATION_CHANNEL == 'both')
+        if: steps.check.outputs.has_report == 'true' && (steps.check.outputs.report_has_changes == 'true' || inputs.report != '') && (env.NOTIFICATION_CHANNEL == 'issue' || env.NOTIFICATION_CHANNEL == 'both')
         uses: actions/github-script@v9
         env:
           ISSUE_TITLE: ${{ steps.check.outputs.report_subject }}
